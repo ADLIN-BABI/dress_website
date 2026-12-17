@@ -1,0 +1,76 @@
+/* ==========================================================================
+   NOIRÉ MEN — Animations & Motion
+   ========================================================================== */
+
+@keyframes scrollLinePulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.hero__scroll-line {
+  animation: scrollLinePulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Reveal utility for Intersection Observer fallback */
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Editorial image clip-path reveal */
+.clip-reveal {
+  clip-path: inset(12% 0 12% 0);
+  transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clip-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Carousel detail fade-slide transition */
+.detail-swap {
+  animation: detailFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes detailFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

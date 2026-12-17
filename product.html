@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — NOIRÉ MEN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .pdp-wrap { padding: 7.5rem 0 6rem; }
+    .pdp-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: start; }
+    .pdp-media { aspect-ratio: 3 / 4; background: var(--color-beige); overflow: hidden; }
+    .pdp-media img { width: 100%; height: 100%; object-fit: cover; }
+    .pdp-info { position: sticky; top: 6.5rem; }
+    .pdp-price { font-size: 1.1rem; font-weight: 500; letter-spacing: 0.08em; margin: 1rem 0 1.5rem; }
+    .pdp-desc { color: var(--color-charcoal); font-size: 0.94rem; line-height: 1.75; margin-bottom: 2rem; }
+    .size-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0 2rem; }
+    .size-btn { min-width: 48px; height: 44px; padding-inline: 0.9rem; border: 1px solid var(--color-border); font-size: 0.78rem; letter-spacing: 0.1em; transition: all 0.25s; }
+    .size-btn.is-active { background: var(--color-black); color: var(--color-white); border-color: var(--color-black); }
+    .pdp-actions { display: flex; gap: 1rem; }
+    @media (max-width: 900px) { .pdp-grid { grid-template-columns: 1fr; gap: 2rem; } .pdp-info { position: static; } }
+  </style>
+</head>
+<body>
+  <header class="site-header site-header--solid">
+    <div class="nav-inner">
+      <button class="hamburger-btn" data-drawer-open aria-label="Open menu"><span></span><span></span></button>
+      <a href="index.html" class="nav-logo">NOIRÉ MEN</a>
+      <nav class="nav-links">
+        <a href="shop.html?filter=new" class="nav-link">NEW IN</a>
+        <a href="shop.html" class="nav-link">MEN</a>
+        <a href="shop.html?category=Jackets" class="nav-link">COLLECTIONS</a>
+        <a href="lookbook.html" class="nav-link">LOOKBOOK</a>
+        <a href="about.html" class="nav-link">JOURNAL</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-search-open aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span class="nav-badge" data-wishlist-badge data-count="0">0</span></a>
+        <a href="bag.html" class="nav-icon-btn" aria-label="Shopping Bag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="nav-badge" data-bag-badge data-count="0">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pdp-wrap">
+    <div class="container">
+      <div id="pdp-container" class="pdp-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><p class="footer-brand__logo">NOIRÉ MEN</p><p class="footer-brand__tagline">STYLE BEYOND THE ORDINARY.</p></div>
+        <div><p class="footer-heading">CLIENT CARE</p><ul class="footer-links"><li><a href="about.html" class="footer-link">About Us</a></li><li><a href="contact.html" class="footer-link">Contact</a></li></ul></div>
+        <div><p class="footer-heading">FOLLOW US</p><ul class="footer-links"><li><a href="https://instagram.com" target="_blank" rel="noopener" class="footer-link">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 NOIRÉ MEN. All rights reserved.</p><p>Crafted for Contemporary Menswear.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = new URLSearchParams(window.location.search).get('id') || 'nm-01';
+      const product = (window.NOIRE_PRODUCTS || []).find((p) => p.id === id) || window.NOIRE_PRODUCTS[0];
+      const container = document.getElementById('pdp-container');
+      let selectedSize = product.sizes[0];
+
+      container.innerHTML = `
+        <div class="pdp-media"><img src="${product.image}" alt="${product.name}" /></div>
+        <div class="pdp-info">
+          <p class="eyebrow" style="color:var(--color-mid-grey);margin-bottom:0.65rem;">${product.category}</p>
+          <h1 class="heading-lg">${product.name}</h1>
+          <p class="pdp-price">${window.formatINR(product.price)}</p>
+          <p class="pdp-desc">${product.description}</p>
+          <p class="eyebrow">SELECT SIZE</p>
+          <div class="size-list" id="size-list">
+            ${product.sizes.map((s, i) => `<button class="size-btn ${i === 0 ? 'is-active' : ''}" data-size="${s}">${s}</button>`).join('')}
+          </div>
+          <div class="pdp-actions">
+            <button id="add-to-bag-btn" class="btn btn-primary" style="flex:1;">ADD TO BAG</button>
+            <button class="btn btn-outline-dark" data-wishlist-btn="${product.id}">WISHLIST</button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.size-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          selectedSize = btn.dataset.size;
+        });
+      });
+
+      document.getElementById('add-to-bag-btn').addEventListener('click', () => {
+        window.NoireStore.addToBag(product.id, selectedSize, 1);
+        window.showToast(`${product.name} (${selectedSize}) added to Bag`);
+      });
+    });
+  </script>
+</body>
+</html>

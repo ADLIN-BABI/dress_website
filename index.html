@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIRÉ MEN — Style Beyond The Ordinary</title>
+  <meta name="description"
+    content="NOIRÉ MEN — Elevated essentials for the modern man. A refined approach to contemporary menswear." />
+
+  <!-- Google Fonts: Bodoni Moda & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <!-- Page Loader -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <span class="page-loader__brand">NOIRÉ MEN</span>
+  </div>
+
+  <!-- Section 1: Premium Navigation -->
+  <header class="site-header site-header--transparent">
+    <div class="nav-inner">
+      <button class="hamburger-btn" data-drawer-open aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="index.html" class="nav-logo">NOIRÉ MEN</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="shop.html?filter=new" class="nav-link">NEW IN</a>
+        <a href="shop.html" class="nav-link">MEN</a>
+        <a href="shop.html?category=Jackets" class="nav-link">COLLECTIONS</a>
+        <a href="lookbook.html" class="nav-link">LOOKBOOK</a>
+        <a href="about.html" class="nav-link">JOURNAL</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-search-open aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+          <span class="nav-badge" data-wishlist-badge data-count="0">0</span>
+        </a>
+        <a href="bag.html" class="nav-icon-btn" aria-label="Shopping Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="nav-badge" data-bag-badge data-count="0">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__top">
+      <span class="nav-logo">NOIRÉ MEN</span>
+      <button data-drawer-close aria-label="Close menu" style="font-size:1.5rem;color:#fff;">✕</button>
+    </div>
+    <nav class="mobile-drawer__links">
+      <a href="shop.html?filter=new" class="mobile-drawer__link">NEW IN</a>
+      <a href="shop.html" class="mobile-drawer__link">MEN</a>
+      <a href="shop.html?category=Jackets" class="mobile-drawer__link">COLLECTIONS</a>
+      <a href="lookbook.html" class="mobile-drawer__link">LOOKBOOK</a>
+      <a href="about.html" class="mobile-drawer__link">JOURNAL</a>
+      <a href="contact.html" class="mobile-drawer__link">CONTACT</a>
+    </nav>
+    <p class="eyebrow" style="color:rgba(255,255,255,0.5);">STYLE BEYOND THE ORDINARY.</p>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" aria-hidden="true">
+    <div class="search-overlay__header">
+      <span class="eyebrow">SEARCH NOIRÉ MEN</span>
+      <button data-search-close aria-label="Close search" style="font-size:1.5rem;color:#fff;">✕</button>
+    </div>
+    <div class="search-overlay__input-wrap">
+      <input id="search-input" class="search-overlay__input" type="text"
+        placeholder="Search shirts, jackets, trousers..." autocomplete="off" />
+    </div>
+    <div id="search-results" class="search-overlay__results"></div>
+  </div>
+
+  <main>
+    <!-- Section 2: Full-Screen Cinematic Hero -->
+    <section class="hero">
+      <div class="hero__media" id="hero-slideshow">
+        <div class="hero__slide is-active">
+          <img class="hero__img"
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85"
+            alt="NOIRÉ MEN Contemporary Menswear Editorial" />
+        </div>
+        <div class="hero__slide">
+          <img class="hero__img"
+            src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=85"
+            alt="NOIRÉ MEN Tailored Collection" />
+        </div>
+        <div class="hero__slide">
+          <img class="hero__img"
+            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1800&q=85"
+            alt="NOIRÉ MEN New Arrivals" />
+        </div>
+        <div class="hero__slide">
+          <img class="hero__img"
+            src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=1800&q=85"
+            alt="NOIRÉ MEN Autumn Winter" />
+        </div>
+      </div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow">NOIRÉ MEN</p>
+        <h1 class="heading-xl hero__title">
+          <span class="line"><span class="line-inner">CLOTHING</span></span>
+          <span class="line"><span class="line-inner">FOR A HIGHER</span></span>
+          <span class="line"><span class="line-inner">STANDARD</span></span>
+        </h1>
+        <p class="hero__subtitle">
+          Elevated essentials for the modern man.<br />
+          A refined approach to contemporary menswear.
+        </p>
+        <a href="shop.html" class="btn btn-outline-light hero__cta">EXPLORE COLLECTION</a>
+      </div>
+      <div class="hero__dots" id="hero-dots" aria-label="Hero slide controls">
+        <button class="hero__dot is-active" data-hero-dot="0" aria-label="Slide 1"></button>
+        <button class="hero__dot" data-hero-dot="1" aria-label="Slide 2"></button>
+        <button class="hero__dot" data-hero-dot="2" aria-label="Slide 3"></button>
+        <button class="hero__dot" data-hero-dot="3" aria-label="Slide 4"></button>
+      </div>
+      <div class="hero__scroll">
+        <span>SCROLL</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Hanging Rack Showcase -->
+    <section class="rack-section" id="rack-showcase" aria-label="Clothing Rack Showcase">
+      <div class="rack-tabs">
+        <button class="rack-tab is-active" data-rack-tab="showcase">SHOWCASE</button>
+        <span class="rack-tab-divider"></span>
+        <button class="rack-tab" data-rack-tab="bestsellers">BEST SELLERS</button>
+      </div>
+
+      <!-- Hanging Rail View -->
+      <div id="rack-rail-wrap" class="rack-rail-wrap">
+        <div class="rack-rail-bar"></div>
+        <div id="rack-items" class="rack-items"></div>
+      </div>
+
+      <!-- Spotlight Detail View (on garment click/touch) -->
+      <div id="rack-spotlight" class="rack-spotlight"></div>
+    </section>
+
+    <!-- Section 4: Featured Products & Interactive Center-Focus Carousel -->
+    <section class="section-featured" id="city-essentials">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <p class="eyebrow" style="margin-bottom:0.75rem;color:var(--color-mid-grey);">CURATED EDIT</p>
+          <h2 class="heading-lg">CITY ESSENTIALS</h2>
+          <p class="section-header__subtitle">
+            Contemporary pieces designed for everyday sophistication.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Center-Focus Carousel -->
+      <div class="editorial-carousel" aria-label="Featured Pieces Carousel">
+        <div id="editorial-carousel-viewport" class="editorial-carousel__viewport">
+          <div id="editorial-carousel-track" class="editorial-carousel__track"></div>
+        </div>
+        <div id="editorial-carousel-details" class="editorial-carousel__details"></div>
+        <div class="editorial-carousel__controls">
+          <button id="carousel-prev" class="carousel-arrow" aria-label="Previous piece">←</button>
+          <button id="carousel-next" class="carousel-arrow" aria-label="Next piece">→</button>
+        </div>
+      </div>
+
+      <!-- 4-Column Featured Row -->
+      <div class="container featured-grid-wrap">
+        <div id="featured-product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Editorial Brand Story -->
+    <section class="story-split">
+      <div class="story-split__content reveal-fade">
+        <p class="eyebrow" style="color:var(--color-beige);margin-bottom:1.25rem;">OUR PHILOSOPHY</p>
+        <h2 class="heading-lg">A MORE<br />THOUGHTFUL<br />TOMORROW</h2>
+        <p class="story-split__text">
+          Better materials, timeless silhouettes, and a more considered approach to what we wear and the world we live
+          in.
+        </p>
+        <a href="about.html" class="btn btn-outline-light">OUR STORY</a>
+      </div>
+      <div class="story-split__media clip-reveal">
+        <img class="story-split__img"
+          src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1200&q=85"
+          alt="Male model in architectural environment" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- Section 6: Lookbook -->
+    <section class="section-lookbook">
+      <div class="container">
+        <div class="lookbook-header reveal-fade">
+          <div>
+            <p class="eyebrow" style="color:var(--color-mid-grey);margin-bottom:0.6rem;">EDITORIAL GALLERY</p>
+            <h2 class="heading-lg">LIFE IN NOIRÉ</h2>
+          </div>
+          <div style="display:flex;gap:0.75rem;">
+            <button id="lookbook-prev" class="carousel-arrow" aria-label="Scroll lookbook left">←</button>
+            <button id="lookbook-next" class="carousel-arrow" aria-label="Scroll lookbook right">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="lookbook-track" class="lookbook-track">
+        <article class="lookbook-card">
+          <div class="lookbook-card__media">
+            <img class="lookbook-card__img"
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85"
+              alt="Look 01" loading="lazy" />
+          </div>
+          <p class="lookbook-card__caption">LOOK 01 — MONOLITH TAILORING</p>
+        </article>
+        <article class="lookbook-card">
+          <div class="lookbook-card__media">
+            <img class="lookbook-card__img"
+              src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=85"
+              alt="Look 02" loading="lazy" />
+          </div>
+          <p class="lookbook-card__caption">LOOK 02 — URBAN MINIMALISM</p>
+        </article>
+        <article class="lookbook-card">
+          <div class="lookbook-card__media">
+            <img class="lookbook-card__img"
+              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85"
+              alt="Look 03" loading="lazy" />
+          </div>
+          <p class="lookbook-card__caption">LOOK 03 — ARCHITECTURAL FORM</p>
+        </article>
+        <article class="lookbook-card">
+          <div class="lookbook-card__media">
+            <img class="lookbook-card__img"
+              src="https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=800&q=85"
+              alt="Look 04" loading="lazy" />
+          </div>
+          <p class="lookbook-card__caption">LOOK 04 — EVENING SILHOUETTE</p>
+        </article>
+        <article class="lookbook-card">
+          <div class="lookbook-card__media">
+            <img class="lookbook-card__img"
+              src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=85"
+              alt="Look 05" loading="lazy" />
+          </div>
+          <p class="lookbook-card__caption">LOOK 05 — STUDIO ESSENTIALS</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 7: New Collection Banner -->
+    <section class="collection-banner">
+      <img class="collection-banner__img"
+        src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=1800&q=85"
+        alt="The New Collection" loading="lazy" />
+      <div class="collection-banner__overlay"></div>
+      <div class="collection-banner__content reveal-fade">
+        <p class="eyebrow" style="color:var(--color-beige);margin-bottom:1rem;">AUTUMN / WINTER</p>
+        <h2 class="heading-xl">THE NEW<br />COLLECTION</h2>
+        <p class="collection-banner__desc">
+          Discover the latest expression of modern menswear.
+        </p>
+        <a href="shop.html?filter=new" class="btn btn-outline-light">DISCOVER NOW</a>
+      </div>
+    </section>
+
+    <!-- Section 8: Newsletter -->
+    <section class="newsletter">
+      <div class="newsletter__inner reveal-fade">
+        <h2 class="heading-md">STAY IN STYLE.</h2>
+        <p class="newsletter__desc">
+          Discover new collections, exclusive releases and the latest from NOIRÉ MEN.
+        </p>
+        <form id="newsletter-form" class="newsletter__form" novalidate>
+          <input id="newsletter-email" class="newsletter__input" type="email" placeholder="Enter your email address"
+            aria-label="Email address" required />
+          <button type="submit" class="newsletter__submit">SUBSCRIBE</button>
+        </form>
+        <p id="newsletter-msg" class="newsletter__msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 9: Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand__logo">NOIRÉ MEN</p>
+          <p class="footer-brand__tagline">STYLE BEYOND THE ORDINARY.</p>
+        </div>
+        <div>
+          <p class="footer-heading">CLIENT CARE</p>
+          <ul class="footer-links">
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+            <li><a href="contact.html#shipping" class="footer-link">Shipping Information</a></li>
+            <li><a href="contact.html#returns" class="footer-link">Returns</a></li>
+            <li><a href="contact.html#privacy" class="footer-link">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">FOLLOW US</p>
+          <ul class="footer-links">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener" class="footer-link">Instagram</a></li>
+            <li><a href="https://facebook.com" target="_blank" rel="noopener" class="footer-link">Facebook</a></li>
+            <li><a href="https://pinterest.com" target="_blank" rel="noopener" class="footer-link">Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 NOIRÉ MEN. All rights reserved.</p>
+        <p>Crafted for Contemporary Menswear.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('featured-product-grid');
+      if (grid && window.NOIRE_PRODUCTS) {
+        const featured = window.NOIRE_PRODUCTS.filter((p) => p.featured).slice(0, 4);
+        grid.innerHTML = featured.map(window.renderProductCard).join('');
+      }
+    });
+  </script>
+</body>
+
+</html>
